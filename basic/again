@@ -1,0 +1,62 @@
+import random
+'''
+# * while문을 사용하여
+#   사용자 입력이 exit인 경우 종료
+#   그렇지 않으면 입력값 출력
+
+while True:
+    data = input("단어 입력하세요 (exit을 입력할 경우 종료) : ")
+    if data.lower() == "exit": # 파이썬에서는 문자열의 값 비교 가능!
+        print("프로그램 종료")
+        break
+
+    print(f"입력된 값 : {data}")
+'''
+# * 업앤다운 게임
+# 1 ~ 100 사이의 랜덤한 숫자 맞추기 게임
+'''
+ex) 정답이 55
+    사용자가 : 20 -> Up!
+    사용자가 : 60 -> Down!
+    ...
+    사용자가 : 55 -> 정답!!
+'''
+'''
+print("*====== Up & Down ======*")
+ran1 = int(random.random()*100+1)
+while True:
+    num = int(input("숫자를 입력하세요 : "))
+
+# isdigit() : 값이 정수로 되어있는지 판별
+    if not num.isdigit():
+        print("숫자만 입력해주세요 --- ")
+        continue
+
+    if num > ran1:
+        print("Down!")
+    elif num < ran1:
+        print("Up!")
+    else:
+        print(f"{num} 정답! 게임 종료!")
+        break
+
+'''
+# 가위바위보 게임
+
+print("*====== 가위 바위 보 ======*")
+game = 1
+while game < 4:
+    rps = ["가위", "바위", "보"]
+    com = rps[random.randint(0,2)]
+
+    user = input("가위, 바위, 보를 입력해주세요 : ")
+    if com == user:
+        print("비겼습니다!")
+    elif (com == "가위" and user == "바위") or (com == "바위" and user == "보") or (com == "보" and user == "가위"):
+        print("이겼습니다!")
+    else:
+        print("졌습니다...")
+        
+    game+=1
+    if(game==4):
+        print("3판이 완료되었습니다. 게임을 종료합니다.")
